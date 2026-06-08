@@ -7,9 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     protected $fillable = [
-        'kode_barang',
-        'nama_barang',
+        'kode',
+        'nama',
         'satuan',
-        'harga'
+        'harga',
+        'stok'
     ];
+
+    public function saleItems()
+    {
+        return $this->hasMany(SaleItem::class);
+    }
 }
